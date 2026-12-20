@@ -1,0 +1,20 @@
+# target: {{TARGET_ID}}
+
+- 来源：{{SOURCE}}
+- 被测模块：{{MODULE}}
+- 状态：{{STATUS}}
+
+## 结构
+
+- `dependency-audit.md` — 依赖过时分析（可选）
+- `specs/` — 规约与来源标签
+- `models/` — Lean 参考模型 + 内核证明
+- `tests/` — oracle / 差分 / 源码形状检查 / 真实语言侧检查
+- `ci/verify.ps1` — 一键门禁
+- `report.md` — 交付报告
+
+## 运行
+
+```powershell
+powershell ci/verify.ps1
+```

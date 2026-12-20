@@ -1,0 +1,13 @@
+import {{MODEL_MODULE}}
+
+/-! 由已验证模型生成差分基准输出。用例必须覆盖所有分支边界。 -/
+
+def cases : List {{PREFIX}}Input :=
+  [ { available := 10, inCart := 0, requested := 3 }
+  , { available := 2,  inCart := 1, requested := 5 }
+  ]
+
+def main : IO Unit := do
+  for (i, idx) in cases.zipIdx do
+    let r := {{PREFIX}}Fixed i
+    IO.println s!"{idx}|{i.available}|{i.inCart}|{i.requested}|{r.newQty}"

@@ -1,0 +1,37 @@
+import Std
+
+/-!
+# {{TARGET_ID}} / {{MODULE}} 参考模型
+
+建模假设（必须与 specs/{{MODULE}}.md 一致）：
+- ______
+- ______
+
+注意：本模型是"参考模型"，不是被测语言源码的翻译。
+-/
+
+structure {{PREFIX}}Input where
+  available : Nat
+  inCart    : Nat
+  requested : Nat
+
+structure {{PREFIX}}Result where
+  newQty : Nat
+
+/-- 现状行为（忠实移植，用于差分对比） -/
+def {{PREFIX}}Legacy (i : {{PREFIX}}Input) : {{PREFIX}}Result :=
+  { newQty := i.inCart }
+
+/-- 重构目标行为 -/
+def {{PREFIX}}Fixed (i : {{PREFIX}}Input) : {{PREFIX}}Result :=
+  { newQty := i.requested + i.inCart }
+
+/-! ## safety -/
+
+theorem {{PREFIX}}_capacity_safe (i : {{PREFIX}}Input) :
+    ({{PREFIX}}Fixed i).newQty ≤ i.available := by
+  sorry -- TODO: 用 omega / grind 证明；不得把 sorry 带进门禁
+
+/-! ## 业务连续性（已有行为域等价） -/
+
+/-! ## liveness（防止退化实现） -/

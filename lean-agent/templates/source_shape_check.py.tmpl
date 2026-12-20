@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""{{TARGET_ID}} 源码静态形状检查。
+
+无编译器时的替代门禁：断言真实源码包含已证明的关键结构，且不含旧结构。
+这不能替代编译，必须明确标注。
+"""
+import re
+import sys
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")
+ROOT = Path(__file__).resolve().parent.parent
+# 按 target 修改：从 ROOT 定位被测源码根目录
+SOURCE = ROOT.parents[2] / "projects" / "{{TARGET_ID}}" / "src"
+
+
+def norm(s: str) -> str:
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def check() -> int:
+    errors = []
+    src = norm((SOURCE / "{{RELATIVE_FILE}}").read_text(encoding="utf-8"))
+    if "{{EXPECTED_SNIPPET}}" not in src:
+        errors.append("缺少期望结构：{{EXPECTED_SNIPPET}}")
+    if "{{FORBIDDEN_SNIPPET}}" in src:
+        errors.append("仍存在旧结构：{{FORBIDDEN_SNIPPET}}")
+    if errors:
+        print("SOURCE SHAPE FAIL:")
+        for e in errors:
+            print("  " + e)
+        return 1
+    print("SOURCE SHAPE PASS")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(check())

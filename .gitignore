@@ -1,0 +1,8 @@
+projects/
+*.olean
+*.ilean
+__pycache__/
+*.pyc
+*.class
+target/
+.DS_Store
