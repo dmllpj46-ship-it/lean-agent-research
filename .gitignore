@@ -1,4 +1,3 @@
-projects/
 *.olean
 *.ilean
 __pycache__/
