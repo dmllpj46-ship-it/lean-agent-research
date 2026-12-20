@@ -8,6 +8,7 @@
   - `targets/shopping-cart/` — 购物车业务逻辑的 Lean 模型、证明、差分门禁
   - `targets/onlinebookstore/` — 字符串集合逻辑的 Lean 模型、证明、差分门禁
   - `tools/` — `new-target.ps1`（脚手架）、`install-jdk.ps1`
+- [`slides/lean-agent-intro.pptx`](./slides/lean-agent-intro.pptx) — 项目介绍幻灯片（17 页）：为什么要用 Lean 支持重构、lean-agent 的能力与工作流、两个 target 的实战结果
 - `lean-formal-verification-analysis.md` — Lean 官网与场景研究
 - `projects/` — 演示用第三方 Java 项目（见下）
 
